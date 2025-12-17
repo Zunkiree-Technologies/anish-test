@@ -32,3 +32,4 @@ api/config/config.local.php
 # Compiled files
 *.min.css
 *.min.js
+temp_ss/
