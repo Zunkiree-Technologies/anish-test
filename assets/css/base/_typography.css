@@ -1,0 +1,256 @@
+/* ============================================
+   PRIME TILES - TYPOGRAPHY SYSTEM
+   Premium Corporate Typography
+   ============================================ */
+
+/* Base Typography */
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--font-normal);
+  line-height: var(--leading-normal);
+  color: var(--color-neutral-800);
+  background-color: var(--color-white);
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6,
+.heading-1, .heading-2, .heading-3,
+.heading-4, .heading-5, .heading-6 {
+  font-family: var(--font-heading);
+  font-weight: var(--font-bold);
+  line-height: var(--leading-tight);
+  color: var(--color-primary-900);
+  margin-bottom: var(--space-4);
+}
+
+h1, .heading-1 {
+  font-size: var(--text-5xl);
+  letter-spacing: var(--tracking-tight);
+}
+
+h2, .heading-2 {
+  font-size: var(--text-4xl);
+  letter-spacing: var(--tracking-tight);
+}
+
+h3, .heading-3 {
+  font-size: var(--text-3xl);
+}
+
+h4, .heading-4 {
+  font-size: var(--text-2xl);
+}
+
+h5, .heading-5 {
+  font-size: var(--text-xl);
+}
+
+h6, .heading-6 {
+  font-size: var(--text-lg);
+}
+
+/* Display Headings (Hero/Large) */
+.display-1 {
+  font-family: var(--font-heading);
+  font-size: var(--text-7xl);
+  font-weight: var(--font-bold);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-tighter);
+}
+
+.display-2 {
+  font-family: var(--font-heading);
+  font-size: var(--text-6xl);
+  font-weight: var(--font-bold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.display-3 {
+  font-family: var(--font-heading);
+  font-size: var(--text-5xl);
+  font-weight: var(--font-bold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+/* Paragraphs */
+p {
+  margin-bottom: var(--space-4);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* Body Text Variants */
+.text-large {
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+}
+
+.text-body {
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+.text-small {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.text-caption {
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+  color: var(--color-neutral-500);
+}
+
+/* Lead/Intro Paragraph */
+.lead {
+  font-size: var(--text-xl);
+  line-height: var(--leading-relaxed);
+  color: var(--color-neutral-600);
+}
+
+/* Section Label (Eyebrow text) */
+.section-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-widest);
+  color: var(--color-secondary-500);
+  margin-bottom: var(--space-3);
+}
+
+/* Links */
+a {
+  color: var(--color-primary-500);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-primary-700);
+}
+
+.link-underline {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.link-underline:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Blockquote */
+blockquote {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-style: italic;
+  line-height: var(--leading-relaxed);
+  color: var(--color-primary-700);
+  border-left: 4px solid var(--color-secondary-500);
+  padding-left: var(--space-6);
+  margin: var(--space-8) 0;
+}
+
+blockquote cite {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-style: normal;
+  color: var(--color-neutral-500);
+  margin-top: var(--space-4);
+}
+
+/* Lists */
+ul, ol {
+  padding-left: var(--space-6);
+  margin-bottom: var(--space-4);
+}
+
+li {
+  margin-bottom: var(--space-2);
+}
+
+li:last-child {
+  margin-bottom: 0;
+}
+
+/* Inline Elements */
+strong, b {
+  font-weight: var(--font-semibold);
+}
+
+em, i {
+  font-style: italic;
+}
+
+small {
+  font-size: var(--text-sm);
+}
+
+mark {
+  background-color: var(--color-secondary-100);
+  padding: 0.125em 0.25em;
+  border-radius: var(--radius-sm);
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background-color: var(--color-neutral-100);
+  padding: 0.125em 0.375em;
+  border-radius: var(--radius-sm);
+}
+
+/* Selection */
+::selection {
+  background-color: var(--color-primary-200);
+  color: var(--color-primary-900);
+}
+
+/* Text Colors */
+.text-primary { color: var(--color-primary-500); }
+.text-secondary { color: var(--color-secondary-500); }
+.text-muted { color: var(--color-neutral-500); }
+.text-light { color: var(--color-neutral-400); }
+.text-dark { color: var(--color-neutral-900); }
+.text-white { color: var(--color-white); }
+
+/* Text Alignment */
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+/* Font Weights */
+.font-light { font-weight: var(--font-light); }
+.font-normal { font-weight: var(--font-normal); }
+.font-medium { font-weight: var(--font-medium); }
+.font-semibold { font-weight: var(--font-semibold); }
+.font-bold { font-weight: var(--font-bold); }
+
+/* Responsive Typography */
+@media (max-width: 1279px) {
+  .display-1 { font-size: var(--text-6xl); }
+  .display-2 { font-size: var(--text-5xl); }
+  h1, .heading-1 { font-size: var(--text-4xl); }
+  h2, .heading-2 { font-size: var(--text-3xl); }
+}
+
+@media (max-width: 767px) {
+  .display-1 { font-size: var(--text-5xl); }
+  .display-2 { font-size: var(--text-4xl); }
+  .display-3 { font-size: var(--text-4xl); }
+  h1, .heading-1 { font-size: var(--text-3xl); }
+  h2, .heading-2 { font-size: var(--text-2xl); }
+  h3, .heading-3 { font-size: var(--text-xl); }
+  .lead { font-size: var(--text-lg); }
+}

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login - Prime Tiles</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="login-page">
+  <div class="login-box">
+    <div class="login-logo">
+      <img src="../assets/images/logo/logo-dark.svg" alt="Prime Tiles">
+    </div>
+
+    <h1 class="login-title">Welcome Back</h1>
+    <p class="login-subtitle">Sign in to your admin dashboard</p>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label for="username" class="form-label form-label--required">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          class="form-input"
+          placeholder="Enter your username"
+          autocomplete="username"
+          required
+        >
+        <span class="form-error" id="username-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="password" class="form-label form-label--required">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          class="form-input"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        >
+        <span class="form-error" id="password-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-check">
+          <input type="checkbox" name="remember" class="form-check-input" id="remember">
+          <span class="form-check-label">Remember me</span>
+        </label>
+      </div>
+
+      <div class="form-group">
+        <div class="form-error" id="form-error"></div>
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--full btn--lg" id="login-btn">
+        <span id="btn-text">Sign In</span>
+        <svg id="btn-spinner" class="loading-spinner" style="display: none; width: 20px; height: 20px;" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="32" stroke-dashoffset="32" style="animation: spin 1s linear infinite;">
+            <animate attributeName="stroke-dashoffset" values="32;0" dur="1s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+      </button>
+    </form>
+
+    <p style="text-align: center; margin-top: 24px; font-size: 14px; color: #6b7280;">
+      <a href="../index.html" style="color: #1e4d8c;">Back to Website</a>
+    </p>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script>
+    // Check if already logged in
+    if (Auth.isLoggedIn()) {
+      window.location.href = 'index.html';
+    }
+
+    // Handle login form submission
+    document.getElementById('login-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const remember = document.getElementById('remember').checked;
+
+      // Reset errors
+      document.getElementById('username-error').textContent = '';
+      document.getElementById('password-error').textContent = '';
+      document.getElementById('form-error').textContent = '';
+
+      // Validate
+      let hasError = false;
+      if (!username) {
+        document.getElementById('username-error').textContent = 'Username is required';
+        hasError = true;
+      }
+      if (!password) {
+        document.getElementById('password-error').textContent = 'Password is required';
+        hasError = true;
+      }
+
+      if (hasError) return;
+
+      // Show loading
+      const btn = document.getElementById('login-btn');
+      const btnText = document.getElementById('btn-text');
+      const btnSpinner = document.getElementById('btn-spinner');
+      btn.disabled = true;
+      btnText.textContent = 'Signing in...';
+      btnSpinner.style.display = 'inline-block';
+
+      try {
+        const result = await Auth.login(username, password, remember);
+
+        if (result.success) {
+          window.location.href = 'index.html';
+        } else {
+          document.getElementById('form-error').textContent = result.message || 'Invalid credentials';
+          btn.disabled = false;
+          btnText.textContent = 'Sign In';
+          btnSpinner.style.display = 'none';
+        }
+      } catch (error) {
+        document.getElementById('form-error').textContent = 'Login failed. Please try again.';
+        btn.disabled = false;
+        btnText.textContent = 'Sign In';
+        btnSpinner.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

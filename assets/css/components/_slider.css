@@ -1,0 +1,117 @@
+/* ============================================
+   PRIME TILES - SLIDER COMPONENTS
+   ============================================ */
+
+/* Basic Slider */
+.slider {
+  position: relative;
+  overflow: hidden;
+}
+
+.slider__track {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+.slider__slide {
+  flex-shrink: 0;
+  width: 100%;
+}
+
+/* Slider Controls */
+.slider__controls {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 var(--space-4);
+  pointer-events: none;
+}
+
+.slider__btn {
+  pointer-events: auto;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-white);
+  border: none;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.slider__btn:hover {
+  background-color: var(--color-primary-500);
+  color: var(--color-white);
+}
+
+.slider__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.slider__btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Slider Dots */
+.slider__dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+}
+
+.slider__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-neutral-300);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.slider__dot--active,
+.slider__dot:hover {
+  background-color: var(--color-primary-500);
+  transform: scale(1.2);
+}
+
+/* Products Slider */
+.products-slider {
+  position: relative;
+}
+
+.products-slider .slider__track {
+  gap: var(--space-6);
+}
+
+.products-slider .slider__slide {
+  width: calc(25% - var(--space-6) * 3 / 4);
+}
+
+@media (max-width: 1023px) {
+  .products-slider .slider__slide {
+    width: calc(33.333% - var(--space-6) * 2 / 3);
+  }
+}
+
+@media (max-width: 767px) {
+  .products-slider .slider__slide {
+    width: calc(50% - var(--space-6) / 2);
+  }
+}
+
+@media (max-width: 480px) {
+  .products-slider .slider__slide {
+    width: 100%;
+  }
+}

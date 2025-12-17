@@ -1,0 +1,17 @@
+/* ============================================
+   PRIME TILES - HEADER LAYOUT
+   Additional header-specific layout styles
+   ============================================ */
+
+/* Header variants are in _navigation.css */
+/* This file is for additional layout adjustments */
+
+.header-spacer {
+  height: 80px; /* Matches header height */
+}
+
+@media (max-width: 1023px) {
+  .header-spacer {
+    height: 70px;
+  }
+}
